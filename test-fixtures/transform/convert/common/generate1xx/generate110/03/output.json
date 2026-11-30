@@ -1,9 +1,10 @@
 [
   {
-    "tag": "110", "ind1": "1",
+    "tag": "110",
+    "ind1": "1",
     "subfields": [
-      {"code": "a", "value": "Ryhmä Foo,"},
-      {"code": "e", "value": "kirjoittaja."}
+      { "code": "a", "value": "Ryhmä Foo," },
+      { "code": "e", "value": "kirjoittaja." }
     ]
   }
 ]

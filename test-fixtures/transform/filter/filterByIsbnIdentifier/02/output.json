@@ -2,8 +2,5 @@
   "failed": true,
   "message": "Filter: Cannot find ISBN identifier which is a required field by the applied filter",
   "title": "Dublin Core - MARC21 konversio",
-  "standardIdentifiers": [
-    "http://foobar.example.com/handle/10024/456",
-    "(fooba)/10024/456"
-  ]
+  "standardIdentifiers": ["http://foobar.example.com/handle/10024/456", "(fooba)/10024/456"]
 }

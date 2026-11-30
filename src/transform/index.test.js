@@ -1,13 +1,13 @@
-import createDebugLogger from 'debug';
-import moment from 'moment';
 import assert from 'node:assert';
 
 import generateTests from '@natlibfi/fixugen';
-import {clone} from '@natlibfi/melinda-commons';
-import {READERS} from '@natlibfi/fixura';
+import { READERS } from '@natlibfi/fixura';
+import { clone } from '@natlibfi/melinda-commons';
+import createDebugLogger from 'debug';
+import moment from 'moment';
 
-import createTransformer from './index.js';
 import ConversionError from './convert/conversionError.js';
+import createTransformer from './index.js';
 
 const debug = createDebugLogger('@natlibfi/melinda-record-import-transformer-onix:transform/index.SPEC');
 
@@ -17,28 +17,34 @@ generateTests({
   recurse: false,
   useMetadataFile: true,
   fixura: {
-    failWhenNotFound: false
-  }
+    failWhenNotFound: false,
+  },
 });
 
-function callback({getFixture, testDeduplication = false, testHash = false, expectedError = false, expectedErrorStatus = '200'}) {
+function callback({
+  getFixture,
+  testDeduplication = false,
+  testHash = false,
+  expectedError = false,
+  expectedErrorStatus = '200',
+}) {
   const momentMock = () => moment('2020-01-01T00:00:00');
   const results = [];
 
-  const inputData = getFixture({components: ['input.xml'], reader: READERS.STREAM});
-  const expectedResult = getFixture({components: ['output.json'], reader: READERS.JSON});
+  const inputData = getFixture({ components: ['input.xml'], reader: READERS.STREAM });
+  const expectedResult = getFixture({ components: ['output.json'], reader: READERS.JSON });
 
   // Not all tests expect a result, some conversions attempt should not be recoverable failures
   if (expectedResult) {
     testExpectedResult();
   }
 
-  const transform = createTransformer({moment: momentMock});
+  const transform = createTransformer({ moment: momentMock });
 
   return new Promise((resolve, reject) => {
     transform(inputData)
       .on('error', handleError)
-      .on('record', r => results.push(r))
+      .on('record', (r) => results.push(r))
       .on('end', handleResults);
 
     async function handleResults() {
@@ -67,7 +73,6 @@ function callback({getFixture, testDeduplication = false, testHash = false, expe
         assert.equal(firstResult.message, expectedResult.message);
 
         return resolve();
-
       } catch (error) {
         reject(error);
       }
@@ -76,14 +81,17 @@ function callback({getFixture, testDeduplication = false, testHash = false, expe
     function verifyDeduplicationResult(results) {
       // Deduplication tests: same record is to be given twice and should result into one successful transformation and one pre-defined error
       assert.equal(results.length, 2);
-      const failedRecords = results.filter(({failed}) => failed === true);
-      const successfulRecords = results.filter(({failed}) => failed === false);
+      const failedRecords = results.filter(({ failed }) => failed === true);
+      const successfulRecords = results.filter(({ failed }) => failed === false);
 
       assert.equal(failedRecords.length, 1);
       assert.equal(successfulRecords.length, 1);
 
       const [failedRecord] = failedRecords;
-      assert.equal(failedRecord.message, 'Record has already been processed once within the current blob (not allowing duplicates).');
+      assert.equal(
+        failedRecord.message,
+        'Record has already been processed once within the current blob (not allowing duplicates).',
+      );
 
       const [successfulRecord] = successfulRecords;
       assert.equal(Object.hasOwn(successfulRecord, 'record'), true);
@@ -93,14 +101,14 @@ function callback({getFixture, testDeduplication = false, testHash = false, expe
     function getRecordWithoutHash(record) {
       const newRecord = clone(record);
 
-      newRecord.fields = newRecord.fields.map(field => {
+      newRecord.fields = newRecord.fields.map((field) => {
         if (field.tag !== '884') {
           return field;
         }
 
         return {
           ...field,
-          subfields: field.subfields.filter(subfield => subfield.code !== 'k')
+          subfields: field.subfields.filter((subfield) => subfield.code !== 'k'),
         };
       });
 
@@ -134,7 +142,11 @@ function callback({getFixture, testDeduplication = false, testHash = false, expe
   });
 
   function testExpectedResult() {
-    assert.equal(typeof expectedResult.failed === 'boolean', true, 'Expected result should always contain failed boolean');
+    assert.equal(
+      typeof expectedResult.failed === 'boolean',
+      true,
+      'Expected result should always contain failed boolean',
+    );
     if (!expectedResult.failed) {
       assert.equal(typeof expectedResult.record === 'object', true, 'Expected result should contain record object');
       return;
@@ -143,13 +155,25 @@ function callback({getFixture, testDeduplication = false, testHash = false, expe
     assert.equal(Object.hasOwn(expectedResult, 'message'), true, 'Failed expected result should contain message');
     assert.equal(Object.hasOwn(expectedResult, 'messages'), true, 'Failed expected result should contain messages');
     assert.equal(Object.hasOwn(expectedResult, 'title'), true, 'Failed expected result should contain title');
-    assert.equal(Object.hasOwn(expectedResult, 'standardIdentifiers'), true, 'Failed expected result should contain standardIdentifiers');
+    assert.equal(
+      Object.hasOwn(expectedResult, 'standardIdentifiers'),
+      true,
+      'Failed expected result should contain standardIdentifiers',
+    );
 
     assert.equal(typeof expectedResult.title === 'string', true, 'Failed expected result should contain title string');
-    assert.equal(typeof expectedResult.message === 'string', true, 'Failed expected result should contain message string');
+    assert.equal(
+      typeof expectedResult.message === 'string',
+      true,
+      'Failed expected result should contain message string',
+    );
 
     assert.equal(Array.isArray(expectedResult.messages), true, 'Failed expected result messages should be an array');
-    assert.equal(Array.isArray(expectedResult.standardIdentifiers), true, 'Failed expected result should contain standard identifiers string array');
+    assert.equal(
+      Array.isArray(expectedResult.standardIdentifiers),
+      true,
+      'Failed expected result should contain standard identifiers string array',
+    );
     return;
   }
 }

@@ -1,4 +1,4 @@
-import { deduplicateObjects, deduplicatePrimitives } from "./generic-utils.js";
+import { deduplicateObjects, deduplicatePrimitives } from './generic-utils.js';
 
 /**
  * Get DC record series name information
@@ -44,14 +44,14 @@ export function getSeriesIssn(valueInterface) {
     'dc.identifier.eissn',
     'dc.identifier.issnl',
     'dc.identifier.issn-l',
-    'dc.identifier.elss'
+    'dc.identifier.elss',
   ];
 
   const fieldValues = issnFields
     .map(valueInterface.getFieldValues)
     .flat()
     .map(parseIssnFromString)
-    .filter(v => v !== null);
+    .filter((v) => v !== null);
 
   return deduplicatePrimitives(fieldValues);
 }
@@ -67,7 +67,7 @@ export function extractSeriesNumber(seriesTitle) {
     new RegExp(/\s\d{4}(\s|-)\d{1,2}(_\d{1,2})?[^\d]*$/u),
   ];
 
-  const splitRegex = serialTitleRegex.find(regex => regex.test(seriesTitle));
+  const splitRegex = serialTitleRegex.find((regex) => regex.test(seriesTitle));
   if (!splitRegex) {
     return { seriesTitle, seriesNumber: null };
   }
@@ -77,7 +77,7 @@ export function extractSeriesNumber(seriesTitle) {
 
   return {
     seriesTitle: seriesTitleWithoutNumber.trim(),
-    seriesNumber: seriesNumber.trim()
+    seriesNumber: seriesNumber.trim(),
   };
 }
 

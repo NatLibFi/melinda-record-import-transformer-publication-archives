@@ -1,8 +1,6 @@
 [
   {
     "tag": "502",
-    "subfields": [
-      {"code": "a", "value": "Väitöskirja."}
-    ]
+    "subfields": [{ "code": "a", "value": "Väitöskirja." }]
   }
 ]

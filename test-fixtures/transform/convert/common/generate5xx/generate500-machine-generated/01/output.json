@@ -1,8 +1,6 @@
 [
   {
     "tag": "500",
-    "subfields": [
-      {"code": "a", "value": "Koneellisesti tuotettu tietue."}
-    ]
+    "subfields": [{ "code": "a", "value": "Koneellisesti tuotettu tietue." }]
   }
 ]

@@ -1,4 +1,4 @@
-import {hasLevels, isDissertation, extractFinnishTerm, isOpenAccess, removeHtmlTags} from '../util/index.js';
+import { isDissertation, extractFinnishTerm, isOpenAccess, removeHtmlTags } from '../util/index.js';
 
 /**
  * Wrapper for f500 generators
@@ -16,7 +16,7 @@ export function generate500(valueInterace) {
     descriptionNotification,
     dcNotificationNotification,
     levelNotification,
-    conferenceNotification
+    conferenceNotification,
   );
 }
 
@@ -25,12 +25,12 @@ export function generate500(valueInterace) {
  * @param {Object} ValueInterface containing getFieldValues and getFields functions
  * @returns Empty array or array containing field 500
  */
-export function generate500MachineGenerated({getFieldValues}) {
+export function generate500MachineGenerated() {
   return [
     {
       tag: '500',
-      subfields: [{code: 'a', value: 'Koneellisesti tuotettu tietue.'}]
-    }
+      subfields: [{ code: 'a', value: 'Koneellisesti tuotettu tietue.' }],
+    },
   ];
 }
 
@@ -39,16 +39,17 @@ export function generate500MachineGenerated({getFieldValues}) {
  * @param {Object} ValueInterface containing getFieldValues and getFields functions
  * @returns Empty array or array containing field 500
  */
-export function generate500Description({getFieldValues}) {
+export function generate500Description({ getFieldValues }) {
   const values = getFieldValues('dc.description');
-  return values.length > 0 ? values
-    .map(removeHtmlTags)
-    .map(v => {
-      const separator = v.endsWith('.') ? '' : '.';
-      return {
-        tag: '500', subfields: [{code: 'a', value: `${v}${separator}`}]
-      };
-    }) : [];
+  return values.length > 0
+    ? values.map(removeHtmlTags).map((v) => {
+        const separator = v.endsWith('.') ? '' : '.';
+        return {
+          tag: '500',
+          subfields: [{ code: 'a', value: `${v}${separator}` }],
+        };
+      })
+    : [];
 }
 
 /**
@@ -56,13 +57,14 @@ export function generate500Description({getFieldValues}) {
  * @param {Object} ValueInterface containing getFieldValues and getFields functions
  * @returns Empty array or array containing field 500
  */
-export function generate500Notification({getFieldValues}) {
+export function generate500Notification({ getFieldValues }) {
   const values = getFieldValues('dc.description.notification');
-  return values.length > 0 ? values
-    .map(removeHtmlTags)
-    .map(value => ({
-      tag: '500', subfields: [{code: 'a', value}]
-    })) : [];
+  return values.length > 0
+    ? values.map(removeHtmlTags).map((value) => ({
+        tag: '500',
+        subfields: [{ code: 'a', value }],
+      }))
+    : [];
 }
 
 /**
@@ -70,13 +72,13 @@ export function generate500Notification({getFieldValues}) {
  * @param {Object} ValueInterface containing getFieldValues and getFields functions
  * @returns Empty array or array containing field 500
  */
-export function generate500Level({getFieldValues}) {
+export function generate500Level({ getFieldValues }) {
   const values = getFieldValues('dc.type.ontasot');
-  const levels = values.map(extractFinnishTerm).filter(v => v);
+  const levels = values.map(extractFinnishTerm).filter((v) => v);
 
-  return levels.map(level => ({
+  return levels.map((level) => ({
     tag: '500',
-    subfields: [{code: 'a', value: `${level}.`}]
+    subfields: [{ code: 'a', value: `${level}.` }],
   }));
 }
 
@@ -85,10 +87,14 @@ export function generate500Level({getFieldValues}) {
  * @param {Object} ValueInterface containing getFieldValues and getFields functions
  * @returns Empty array or array containing field 500
  */
-export function generate500Conference({getFieldValues}) {
+export function generate500Conference({ getFieldValues }) {
   const values = getFieldValues('dc.relation.conference');
-  return values.map(v => ({
-    tag: '500', subfields: [{code: 'a', value: `${v}.`}, {code: '9', value: 'FENNI<KEEP>'}]
+  return values.map((v) => ({
+    tag: '500',
+    subfields: [
+      { code: 'a', value: `${v}.` },
+      { code: '9', value: 'FENNI<KEEP>' },
+    ],
   }));
 }
 
@@ -98,23 +104,22 @@ export function generate500Conference({getFieldValues}) {
  * @param {Object} ValueInterface containing getFieldValues and getFields functions
  * @returns Empty array or array containing field 502 ($a, $d, $c ,$9)
  */
-export function generate502({getFieldValues}) {
-  if (!isDissertation({getFieldValues})) {
+export function generate502({ getFieldValues }) {
+  if (!isDissertation({ getFieldValues })) {
     return [];
   }
 
   const subfieldA = generateSubfieldA(getFieldValues);
-  return [{tag: '502', subfields: subfieldA}];
-
+  return [{ tag: '502', subfields: subfieldA }];
 
   function generateSubfieldA(getFieldValues) {
     const [date] = getFieldValues('dc.date.issued');
 
     // Expects date to be in format where year is defined first
     const year = date && date.length >= 4 ? date.slice(0, 4) : undefined;
-    const value = year ? `Väitöskirja, ${year}.` : `Väitöskirja.`;
+    const value = year ? `Väitöskirja, ${year}.` : 'Väitöskirja.';
 
-    return [{code: 'a', value}];
+    return [{ code: 'a', value }];
   }
 }
 
@@ -123,34 +128,35 @@ export function generate502({getFieldValues}) {
  * @param {Object} ValueInterface containing getFieldValues and getFields functions
  * @returns Empty array or array containing field 506 ($a, $f, $2 ,$9)
  */
-export function generate506({getFieldValues}) {
-  const openAccess = isOpenAccess({getFieldValues});
+export function generate506({ getFieldValues }) {
+  const openAccess = isOpenAccess({ getFieldValues });
 
-  return openAccess ? [
-    {
-      tag: '506',
-      ind1: '0',
-      ind2: '',
-      subfields: [
+  return openAccess
+    ? [
         {
-          code: 'a',
-          value: 'Aineisto on vapaasti saatavissa.'
+          tag: '506',
+          ind1: '0',
+          subfields: [
+            {
+              code: 'a',
+              value: 'Aineisto on vapaasti saatavissa.',
+            },
+            {
+              code: 'f',
+              value: 'Unrestricted online access',
+            },
+            {
+              code: '2',
+              value: 'star',
+            },
+            {
+              code: '9',
+              value: 'FENNI<KEEP>',
+            },
+          ],
         },
-        {
-          code: 'f',
-          value: 'Unrestricted online access'
-        },
-        {
-          code: '2',
-          value: 'star'
-        },
-        {
-          code: '9',
-          value: 'FENNI<KEEP>'
-        }
       ]
-    }
-  ] : [];
+    : [];
 }
 
 /**
@@ -158,7 +164,7 @@ export function generate506({getFieldValues}) {
  * @param {Object} ValueInterface containing getFieldValues function
  * @returns Empty array or array containing field 540
  */
-export function generate540({getFieldValues}) {
+export function generate540({ getFieldValues }) {
   const rightsValues = getFieldValues('dc.rights');
 
   if (blockGeneration(rightsValues)) {
@@ -168,56 +174,55 @@ export function generate540({getFieldValues}) {
   const fieldMap = {
     'cc by-nc-nd 4.0': {
       value: 'CC BY-NC-ND 4.0',
-      url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fi'
+      url: 'https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fi',
     },
     'cc by-sa 4.0': {
       value: 'CC BY-SA 4.0',
-      url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fi'
+      url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fi',
     },
     'cc by-sa 4.0 nimeä-jaasamoin': {
       value: 'CC BY-SA 4.0',
-      url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fi'
+      url: 'https://creativecommons.org/licenses/by-sa/4.0/deed.fi',
     },
     'cc by-nd 4.0': {
       value: 'CC BY-ND 4.0',
-      url: 'https://creativecommons.org/licenses/by-nd/4.0/deed.fi'
+      url: 'https://creativecommons.org/licenses/by-nd/4.0/deed.fi',
     },
     'cc by-nc 4.0': {
       value: 'CC BY-NC 4.0',
-      url: 'https://creativecommons.org/licenses/by-nc/4.0/deed.fi'
+      url: 'https://creativecommons.org/licenses/by-nc/4.0/deed.fi',
     },
     'cc by-nc-sa 4.0': {
       value: 'CC BY-NC-SA 4.0',
-      url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fi'
+      url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fi',
     },
     'cc by 4.0': {
       value: 'CC BY 4.0',
-      url: 'https://creativecommons.org/licenses/by/4.0/deed.fi'
-    }
+      url: 'https://creativecommons.org/licenses/by/4.0/deed.fi',
+    },
   };
 
   return rightsValues
-    .map(v => v.toLowerCase())
-    .filter(v => Object.keys(fieldMap).includes(v))
-    .map(k => ({
-      tag: '540', ind1: '', ind2: '',
+    .map((v) => v.toLowerCase())
+    .filter((v) => Object.keys(fieldMap).includes(v))
+    .map((k) => ({
+      tag: '540',
       subfields: [
-        {code: 'f', value: fieldMap[k].value},
-        {code: '2', value: 'cc'},
-        {code: 'u', value: fieldMap[k].url}
-      ]
+        { code: 'f', value: fieldMap[k].value },
+        { code: '2', value: 'cc' },
+        { code: 'u', value: fieldMap[k].url },
+      ],
     }));
-
 
   function blockGeneration(rightsValues) {
     const blockValues = [
       'This publication is copyrighted. You may download, display and print it for Your own personal use. Commercial use is prohibited.',
       'Tekijänoikeuslaki (404/1961) 9 § Tekijänoikeussuojaa vailla olevat teokset',
       'Upphovsrättslag (404/1961) 9 § Verk utan upphovsrättsskydd',
-      'Copyright Act (404/1961) 9 § Works excluded from protection'
+      'Copyright Act (404/1961) 9 § Works excluded from protection',
     ];
 
-    return rightsValues.some(v => blockValues.includes(v));
+    return rightsValues.some((v) => blockValues.includes(v));
   }
 }
 
@@ -230,9 +235,9 @@ export function generate594() {
     {
       tag: '594',
       subfields: [
-        {code: 'a', value: 'Koneellisesti tuotettu tietue'},
-        {code: '5', value: 'FENNI'}
-      ]
-    }
+        { code: 'a', value: 'Koneellisesti tuotettu tietue' },
+        { code: '5', value: 'FENNI' },
+      ],
+    },
   ];
 }

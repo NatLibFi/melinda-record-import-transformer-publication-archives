@@ -1,120 +1,106 @@
 // NB: Source config is static and not to be read from env vars
 
-import { isAutomatedTest } from "./utils.js";
+import { isAutomatedTest } from './utils.js';
 
 const productionSources = {
   'julkaisut.valtioneuvosto.fi': {
-    'filters': [
-      {'type': 'isbn', 'active': true, 'reverse': false},
-      {'type': 'issuedYear', 'active': true, 'notBeforeYear': '2016', 'notAfterYear': false},
-      {'type': 'fileType', 'active': true},
-      {'type': 'materialType', 'active': true}
+    filters: [
+      { type: 'isbn', active: true, reverse: false },
+      { type: 'issuedYear', active: true, notBeforeYear: '2016', notAfterYear: false },
+      { type: 'fileType', active: true },
+      { type: 'materialType', active: true },
     ],
-    'fSID': {'10024': 'valto', '11111': 'valt2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:VALTO'
+    fSID: { 10024: 'valto', 11111: 'valt2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:VALTO',
   },
   'julkari.fi': {
-    'filters': [
-      {'type': 'isbn', 'active': true, 'reverse': false},
-      {'type': 'issuedYear', 'active': true, 'notBeforeYear': '2010', 'notAfterYear': false},
-      {'type': 'fileType', 'active': true},
-      {'type': 'materialType', 'active': true}
+    filters: [
+      { type: 'isbn', active: true, reverse: false },
+      { type: 'issuedYear', active: true, notBeforeYear: '2010', notAfterYear: false },
+      { type: 'fileType', active: true },
+      { type: 'materialType', active: true },
     ],
-    'fSID': {'10024': 'julkr', '11111': 'julk2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:JULKARI'
+    fSID: { 10024: 'julkr', 11111: 'julk2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:JULKARI',
   },
   'lutpub.lut.fi': {
-    'filters': [
-      {'type': 'isbn', 'active': true, 'reverse': false},
-      {'type': 'issuedYear', 'active': true, 'notBeforeYear': '2013', 'notAfterYear': false},
-      {'type': 'fileType', 'active': true},
-      {'type': 'materialType', 'active': true}
+    filters: [
+      { type: 'isbn', active: true, reverse: false },
+      { type: 'issuedYear', active: true, notBeforeYear: '2013', notAfterYear: false },
+      { type: 'fileType', active: true },
+      { type: 'materialType', active: true },
     ],
-    'fSID': {'10024': 'lutpb', '11111': 'lutp2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:LUTPUB'
+    fSID: { 10024: 'lutpb', 11111: 'lutp2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:LUTPUB',
   },
   'jukuri.luke.fi': {
-    'filters': [
-      {'type': 'isbn', 'active': true, 'reverse': false},
-      {'type': 'issuedYear', 'active': true, 'notBeforeYear': '2008', 'notAfterYear': false},
-      {'type': 'fileType', 'active': true},
-      {'type': 'materialType', 'active': true}
+    filters: [
+      { type: 'isbn', active: true, reverse: false },
+      { type: 'issuedYear', active: true, notBeforeYear: '2008', notAfterYear: false },
+      { type: 'fileType', active: true },
+      { type: 'materialType', active: true },
     ],
-    'fSID': {'10024': 'jukur', '11111': 'juku2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:JUKURI'
-  }
+    fSID: { 10024: 'jukur', 11111: 'juku2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:JUKURI',
+  },
 };
 
 const testSources = {
   'foobar.isbn.example.com': {
-    'filters': [
-      {'type': 'isbn', 'active': true, 'reverse': false}
-    ],
-    'fSID': {'10024': 'fooba', '11111': 'foob2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:FOOBAR'
+    filters: [{ type: 'isbn', active: true, reverse: false }],
+    fSID: { 10024: 'fooba', 11111: 'foob2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:FOOBAR',
   },
   'foobar.isbn2.example.com': {
-    'filters': [
-      {'type': 'isbn', 'active': true, 'reverse': true}
-    ],
-    'fSID': {'10024': 'fooba', '11111': 'foob2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:FOOBAR'
+    filters: [{ type: 'isbn', active: true, reverse: true }],
+    fSID: { 10024: 'fooba', 11111: 'foob2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:FOOBAR',
   },
   'foobar.fileType.example.com': {
-    'filters': [
-      {'type': 'fileType', 'active': true}
-    ],
-    'fSID': {'10024': 'fooba', '11111': 'foob2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:FOOBAR'
+    filters: [{ type: 'fileType', active: true }],
+    fSID: { 10024: 'fooba', 11111: 'foob2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:FOOBAR',
   },
   'foobar.issuedYear.example.com': {
-    'filters': [
-      {'type': 'issuedYear', 'active': true, 'notBeforeYear': '2024', 'notAfterYear': false}
-    ],
-    'fSID': {'10024': 'fooba', '11111': 'foob2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:FOOBAR'
+    filters: [{ type: 'issuedYear', active: true, notBeforeYear: '2024', notAfterYear: false }],
+    fSID: { 10024: 'fooba', 11111: 'foob2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:FOOBAR',
   },
   'foobar.issuedYear2.example.com': {
-    'filters': [
-      {'type': 'issuedYear', 'active': true, 'notBeforeYear': false, 'notAfterYear': '2020'}
-    ],
-    'fSID': {'10024': 'fooba', '11111': 'foob2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:FOOBAR'
+    filters: [{ type: 'issuedYear', active: true, notBeforeYear: false, notAfterYear: '2020' }],
+    fSID: { 10024: 'fooba', 11111: 'foob2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:FOOBAR',
   },
   'foobar.issuedYear3.example.com': {
-    'filters': [
-      {'type': 'issuedYear', 'active': true, 'notBeforeYear': '2010', 'notAfterYear': '2020'}
-    ],
-    'fSID': {'10024': 'fooba', '11111': 'foob2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:FOOBAR'
+    filters: [{ type: 'issuedYear', active: true, notBeforeYear: '2010', notAfterYear: '2020' }],
+    fSID: { 10024: 'fooba', 11111: 'foob2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:FOOBAR',
   },
   'foobar.materialType.example.com': {
-    'filters': [
-      {'type': 'materialType', 'active': true}
-    ],
-    'fSID': {'10024': 'fooba', '11111': 'foob2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:FOOBAR'
+    filters: [{ type: 'materialType', active: true }],
+    fSID: { 10024: 'fooba', 11111: 'foob2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:FOOBAR',
   },
   'foobar.example.com': {
-    'filters': [
-      {'type': 'isbn', 'active': true, 'reverse': false},
-      {'type': 'issuedYear', 'active': true, 'notBeforeYear': '2024', 'notAfterYear': false},
-      {'type': 'fileType', 'active': true},
-      {'type': 'materialType', 'active': true}
+    filters: [
+      { type: 'isbn', active: true, reverse: false },
+      { type: 'issuedYear', active: true, notBeforeYear: '2024', notAfterYear: false },
+      { type: 'fileType', active: true },
+      { type: 'materialType', active: true },
     ],
-    'fSID': {'10024': 'fooba', '11111': 'foob2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:FOOBAR'
+    fSID: { 10024: 'fooba', 11111: 'foob2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:FOOBAR',
   },
   'foobar.example2.dev.example.com': {
-    'filters': [
-      {'type': 'isbn', 'active': false, 'reverse': false},
-      {'type': 'issuedYear', 'active': true, 'notBeforeYear': false, 'notAfterYear': false},
-      {'type': 'fileType', 'active': false},
-      {'type': 'materialType', 'active': false}
+    filters: [
+      { type: 'isbn', active: false, reverse: false },
+      { type: 'issuedYear', active: true, notBeforeYear: false, notAfterYear: false },
+      { type: 'fileType', active: false },
+      { type: 'materialType', active: false },
     ],
-    'fSID': {'10024': 'fooba', '11111': 'foob2'},
-    'f884': 'MELINDA_RECORD_IMPORT_REPO:FOOBAR'
-  }
+    fSID: { 10024: 'fooba', 11111: 'foob2' },
+    f884: 'MELINDA_RECORD_IMPORT_REPO:FOOBAR',
+  },
 };
 
 export const sourceConfig = isAutomatedTest() ? testSources : productionSources;

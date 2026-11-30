@@ -1,15 +1,26 @@
 import assert from 'node:assert';
 
-import { READERS } from '@natlibfi/fixura';
 import generateTests from '@natlibfi/fixugen';
+import { READERS } from '@natlibfi/fixura';
 
 import { generateDatafieldFixtureTest } from '../../../test-utils/generate-fixture-test.js';
 
-import * as fieldGenerator from './generate7xx.js';
 import { createValueInterface } from '../util/index.js';
+import * as fieldGenerator from './generate7xx.js';
 
 // Refactored tests
-const testFixtureRootPath = [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generate7xx'];
+const testFixtureRootPath = [
+  import.meta.dirname,
+  '..',
+  '..',
+  '..',
+  '..',
+  'test-fixtures',
+  'transform',
+  'convert',
+  'common',
+  'generate7xx',
+];
 
 generateDatafieldFixtureTest(testFixtureRootPath.concat('generate700'), fieldGenerator.generate700);
 generateDatafieldFixtureTest(testFixtureRootPath.concat('generate710'), fieldGenerator.generate710);
@@ -21,13 +32,25 @@ generate776();
 function generate776() {
   generateTests({
     callback,
-    path: [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generate7xx', 'generate776'],
+    path: [
+      import.meta.dirname,
+      '..',
+      '..',
+      '..',
+      '..',
+      'test-fixtures',
+      'transform',
+      'convert',
+      'common',
+      'generate7xx',
+      'generate776',
+    ],
     recurse: false,
     useMetadataFile: true,
     fixura: {
       reader: READERS.JSON,
-      failWhenNotFound: true
-    }
+      failWhenNotFound: true,
+    },
   });
 
   function callback({ getFixture }) {

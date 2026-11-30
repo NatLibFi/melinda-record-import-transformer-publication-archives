@@ -1,11 +1,10 @@
-import moment from 'moment';
 import assert from 'node:assert';
 
 import generateTests from '@natlibfi/fixugen';
-import {READERS} from '@natlibfi/fixura';
+import { READERS } from '@natlibfi/fixura';
+import moment from 'moment';
 
 import createTransformer from '../index.js';
-
 
 generateTests({
   callback,
@@ -13,25 +12,24 @@ generateTests({
   recurse: true,
   useMetadataFile: true,
   fixura: {
-    failWhenNotFound: false
-  }
+    failWhenNotFound: false,
+  },
 });
 
-function callback({getFixture}) {
+function callback({ getFixture }) {
   const momentMock = () => moment('2020-01-01T00:00:00');
   const results = [];
 
-  const inputData = getFixture({components: ['input.xml'], reader: READERS.STREAM});
-  const expectedResult = getFixture({components: ['output.json'], reader: READERS.JSON});
+  const inputData = getFixture({ components: ['input.xml'], reader: READERS.STREAM });
+  const expectedResult = getFixture({ components: ['output.json'], reader: READERS.JSON });
 
-  const transform = createTransformer({moment: momentMock});
+  const transform = createTransformer({ moment: momentMock });
 
   return new Promise((resolve, reject) => {
     transform(inputData)
       .on('error', handleError)
-      .on('record', record => results.push(record))
+      .on('record', (record) => results.push(record))
       .on('end', handleResults);
-
 
     async function handleResults() {
       await Promise.all(results);
@@ -47,7 +45,6 @@ function callback({getFixture}) {
         assert.equal(firstResult.message, expectedResult.message);
 
         return resolve();
-
       } catch (error) {
         reject(error);
       }
@@ -55,7 +52,7 @@ function callback({getFixture}) {
 
     // NB: filters should not result into halting errors
 
-    function handleError(_err) {
+    function handleError() {
       assert.fail('This should not fail!');
     }
   });

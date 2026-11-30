@@ -1,7 +1,5 @@
 {
   "description": "Deduplicates found entries",
-  "expectedValue": [
-    "10"
-  ],
+  "expectedValue": ["10"],
   "only": false
 }

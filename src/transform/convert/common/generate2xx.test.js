@@ -1,18 +1,28 @@
 import assert from 'node:assert';
-import {Readable} from 'node:stream';
+import { Readable } from 'node:stream';
 
-import {READERS} from '@natlibfi/fixura';
 import generateTests from '@natlibfi/fixugen';
+import { READERS } from '@natlibfi/fixura';
 
-import {generateDatafieldFixtureTest} from '../../../test-utils/generate-fixture-test.js';
+import { generateDatafieldFixtureTest } from '../../../test-utils/generate-fixture-test.js';
+import { readTestInput } from '../../../test-utils/read-test-record.js';
 
+import { convertToObject } from '../../xmlParser.js';
+import { createValueInterface, getInputFields } from '../util/index.js';
 import * as fieldGenerator from './generate2xx.js';
 
-import {readTestInput} from '../../../test-utils/read-test-record.js';
-import {createValueInterface, getInputFields} from '../util/index.js';
-import {convertToObject} from '../../xmlParser.js';
-
-const testFixtureRootPath = [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generate2xx'];
+const testFixtureRootPath = [
+  import.meta.dirname,
+  '..',
+  '..',
+  '..',
+  '..',
+  'test-fixtures',
+  'transform',
+  'convert',
+  'common',
+  'generate2xx',
+];
 
 // Refactored tests
 generateDatafieldFixtureTest(testFixtureRootPath.concat('generate240'), fieldGenerator.generate240);
@@ -27,16 +37,28 @@ generate250();
 function generate245() {
   generateTests({
     callback,
-    path: [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generate2xx', 'generate245'],
+    path: [
+      import.meta.dirname,
+      '..',
+      '..',
+      '..',
+      '..',
+      'test-fixtures',
+      'transform',
+      'convert',
+      'common',
+      'generate2xx',
+      'generate245',
+    ],
     recurse: false,
     useMetadataFile: true,
     fixura: {
       reader: READERS.JSON,
-      failWhenNotFound: true
-    }
+      failWhenNotFound: true,
+    },
   });
 
-  function callback({getFixture}) {
+  function callback({ getFixture }) {
     const input = getFixture('input.json');
     const output = getFixture('output.json');
 
@@ -50,16 +72,28 @@ function generate245() {
 function generate246() {
   generateTests({
     callback,
-    path: [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generate2xx', 'generate246'],
+    path: [
+      import.meta.dirname,
+      '..',
+      '..',
+      '..',
+      '..',
+      'test-fixtures',
+      'transform',
+      'convert',
+      'common',
+      'generate2xx',
+      'generate246',
+    ],
     recurse: false,
     useMetadataFile: true,
     fixura: {
       reader: READERS.JSON,
-      failWhenNotFound: true
-    }
+      failWhenNotFound: true,
+    },
   });
 
-  function callback({getFixture}) {
+  function callback({ getFixture }) {
     const input = getFixture('input.json');
     const output = getFixture('output.json');
 
@@ -73,16 +107,28 @@ function generate246() {
 function generate250() {
   generateTests({
     callback,
-    path: [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generate2xx', 'generate250'],
+    path: [
+      import.meta.dirname,
+      '..',
+      '..',
+      '..',
+      '..',
+      'test-fixtures',
+      'transform',
+      'convert',
+      'common',
+      'generate2xx',
+      'generate250',
+    ],
     recurse: false,
     useMetadataFile: true,
     fixura: {
       reader: READERS.JSON,
-      failWhenNotFound: true
-    }
+      failWhenNotFound: true,
+    },
   });
 
-  function callback({getFixture}) {
+  function callback({ getFixture }) {
     const input = getFixture('input.json');
     const output = getFixture('output.json');
 
@@ -102,11 +148,11 @@ function generate264() {
     useMetadataFile: true,
     fixura: {
       reader: READERS.TEXT,
-      failWhenNotFound: true
-    }
+      failWhenNotFound: true,
+    },
   });
 
-  async function callback({getFixture, expectedError, titleLanguage}) {
+  async function callback({ getFixture, expectedError, titleLanguage }) {
     const inputXml = getFixture('input.xml');
     const inputStream = Readable.from(inputXml);
 
@@ -121,7 +167,7 @@ function generate264() {
       return;
     }
 
-    const expectedDatafields = getFixture({components: ['output.json'], reader: READERS.JSON});
+    const expectedDatafields = getFixture({ components: ['output.json'], reader: READERS.JSON });
     const result = fieldGenerator.generate264(valueInterface, titleLanguage);
     assert.deepStrictEqual(result, expectedDatafields, 'Resulting datafield did not match expected value');
   }

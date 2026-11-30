@@ -1,9 +1,11 @@
 [
   {
-    "tag": "856", "ind1": "4", "ind2": "0",
+    "tag": "856",
+    "ind1": "4",
+    "ind2": "0",
     "subfields": [
-      {"code": "u", "value": "https://doi.org/12.3456/example"},
-      {"code": "y", "value": "Linkki verkkoaineistoon"}
+      { "code": "u", "value": "https://doi.org/12.3456/example" },
+      { "code": "y", "value": "Linkki verkkoaineistoon" }
     ]
   }
 ]

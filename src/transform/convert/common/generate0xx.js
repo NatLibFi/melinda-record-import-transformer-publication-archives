@@ -16,13 +16,13 @@ export function generate020({ getFieldValues }, filetype = 'PDF') {
 
   const values = prioritizedValues.length > 0 ? prioritizedValues : isbnValues;
 
-  return values.map(value => {
+  return values.map((value) => {
     return {
-      tag: '020', ind1: '', ind2: '',
+      tag: '020',
       subfields: [
         { code: 'a', value: formatValue() },
-        { code: 'q', value: filetype }
-      ]
+        { code: 'q', value: filetype },
+      ],
     };
 
     function formatValue() {
@@ -54,26 +54,30 @@ export function generate024({ getFieldValues }) {
 
     return [
       {
-        tag: '024', ind1: '7', ind2: '',
+        tag: '024',
+        ind1: '7',
         subfields: [
           { code: 'a', value: formattedValue },
-          { code: '2', value: 'urn' }
-        ]
-      }
+          { code: '2', value: 'urn' },
+        ],
+      },
     ];
   }
 
   function generateDoiFields() {
     const values = getFieldValues('dc.identifier.doi');
-    return values.length > 0 ? [
-      {
-        tag: '024', ind1: '7', ind2: '',
-        subfields: [
-          { code: 'a', value: values[0] },
-          { code: '2', value: 'urn' }
+    return values.length > 0
+      ? [
+          {
+            tag: '024',
+            ind1: '7',
+            subfields: [
+              { code: 'a', value: values[0] },
+              { code: '2', value: 'urn' },
+            ],
+          },
         ]
-      }
-    ] : [];
+      : [];
   }
 }
 
@@ -84,13 +88,13 @@ export function generate024({ getFieldValues }) {
 export function generate040() {
   return [
     {
-      tag: '040', ind1: '', ind2: '',
+      tag: '040',
       subfields: [
         { code: 'b', value: 'fin' },
         { code: 'e', value: 'rda' },
-        { code: 'd', value: 'FI-NL' }
-      ]
-    }
+        { code: 'd', value: 'FI-NL' },
+      ],
+    },
   ];
 }
 
@@ -102,9 +106,9 @@ export function generate040() {
 export function generate041({ getFieldValues }) {
   const values = getFieldValues('dc.language.iso');
   const subfields = values
-    .map(language => formatLanguage(language))
-    .filter(v => v) // formatLanguage may return null, this strips invalid values
-    .map(v => ({ code: 'a', value: v }));
+    .map((language) => formatLanguage(language))
+    .filter((v) => v) // formatLanguage may return null, this strips invalid values
+    .map((v) => ({ code: 'a', value: v }));
 
   // Do not generate field if there are no subfields
   if (subfields.length === 0) {
@@ -114,10 +118,8 @@ export function generate041({ getFieldValues }) {
   return [
     {
       tag: '041',
-      ind1: '',
-      ind2: '',
-      subfields
-    }
+      subfields,
+    },
   ];
 }
 
@@ -128,9 +130,8 @@ export function generate041({ getFieldValues }) {
 export function generate042() {
   return [
     {
-      tag: '042', ind1: '', ind2: '',
-      subfields: [{ code: 'a', value: 'finb' }]
-    }
+      tag: '042',
+      subfields: [{ code: 'a', value: 'finb' }],
+    },
   ];
 }
-

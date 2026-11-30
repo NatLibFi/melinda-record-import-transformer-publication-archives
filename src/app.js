@@ -1,7 +1,12 @@
-import {createLogger} from '@natlibfi/melinda-backend-commons';
-import {transformerBlobLogic, createMongoBlobsOperator, createAmqpOperator} from '@natlibfi/melinda-record-import-commons';
-import createTransformHandler from './transform/index.js';
+import { createLogger } from '@natlibfi/melinda-backend-commons';
+import {
+  transformerBlobLogic,
+  createMongoBlobsOperator,
+  createAmqpOperator,
+} from '@natlibfi/melinda-record-import-commons';
 import amqplib from 'amqplib';
+
+import createTransformHandler from './transform/index.js';
 
 export async function startApp(config) {
   const logger = createLogger();
