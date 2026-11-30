@@ -34,7 +34,8 @@
     "dev:kb": "NODE_ENV=test node --test --watch",
     "dev:debug": "cross-env LOG_LEVEL=debug DEBUG=@natlibfi/* NODE_ENV=test npm run watch:test",
     "prettify:src": "prettier --write \"./src/**/*.js\"",
-    "prettify:test-fixtures": "prettier --write \"./test-fixtures/**/*.json\""
+    "prettify:test-fixtures": "prettier --write \"./test-fixtures/**/*.json\"",
+    "prepare-commit": "npm run test && npm run prettify:src && npm run prettify:test-fixtures"
   },
   "dependencies": {
     "@natlibfi/marc-record": "^11.0.3",
