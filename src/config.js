@@ -1,4 +1,4 @@
-import { readEnvironmentVariable } from '@natlibfi/melinda-backend-commons';
+import { readEnvironmentVariable } from '@natlibfi/melinda-commons';
 /* istanbul ignore file */
 import { parseBoolean } from '@natlibfi/melinda-commons';
 

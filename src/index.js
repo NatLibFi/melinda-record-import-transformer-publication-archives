@@ -1,4 +1,4 @@
-import { handleInterrupt, createLogger } from '@natlibfi/melinda-backend-commons';
+import { handleInterrupt, createLogger } from '@natlibfi/melinda-commons';
 
 import packageJson from '../package.json' with { type: 'json' };
 import { startApp } from './app.js';
