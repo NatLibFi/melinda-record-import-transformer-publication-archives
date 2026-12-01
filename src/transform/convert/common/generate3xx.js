@@ -134,5 +134,12 @@ export function generate341({ getFieldValues }) {
     };
   });
 
+  // Add $7 for all fields that contain more than two subfields
+  fields.forEach((f) => {
+    if (f.subfields.length > 2) {
+      f.subfields.push({ code: '7', value: '(dpeaa)kustantaja' });
+    }
+  });
+
   return fields;
 }
