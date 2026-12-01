@@ -1,9 +1,10 @@
 [
   {
-    "tag": "100", "ind1": "1",
+    "tag": "100",
+    "ind1": "1",
     "subfields": [
-      {"code": "a", "value": "Esimerkki, Erkki,"},
-      {"code": "e", "value": "kirjoittaja."}
+      { "code": "a", "value": "Esimerkki, Erkki," },
+      { "code": "e", "value": "kirjoittaja." }
     ]
   }
 ]

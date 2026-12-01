@@ -1,8 +1,6 @@
 [
   {
     "tag": "500",
-    "subfields": [
-      {"code": "a", "value": "This is an example of description notification."}
-    ]
+    "subfields": [{ "code": "a", "value": "This is an example of description notification." }]
   }
 ]

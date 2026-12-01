@@ -7,7 +7,7 @@ import LanguageDetect from 'languagedetect';
  * @returns Object containing getFieldValues and getFields functions
  */
 export function createValueInterface(inputFields) {
-  return {getFieldValues, getFields};
+  return { getFieldValues, getFields };
 
   /**
    * Getter for DC field values
@@ -16,9 +16,7 @@ export function createValueInterface(inputFields) {
    */
   function getFieldValues(filter) {
     const fields = getFields(filter);
-    return fields
-      .filter(f => f.$.value)
-      .map(f => f.$.value);
+    return fields.filter((f) => f.$.value).map((f) => f.$.value);
   }
 
   /**
@@ -29,8 +27,8 @@ export function createValueInterface(inputFields) {
    * @returns {Object[]} Field objects matching the given filter
    */
   function getFields(arg) {
-    const filterFn = typeof arg === 'function' ? arg : p => p === arg;
-    return inputFields.filter(field => {
+    const filterFn = typeof arg === 'function' ? arg : (p) => p === arg;
+    return inputFields.filter((field) => {
       const dcPath = getDCPath(field);
       return filterFn(dcPath);
     });
@@ -77,8 +75,7 @@ export function getInputFields(record) {
     return [];
   }
 
-  return record['kk:field']
-    .filter(field => '$' in field);
+  return record['kk:field'].filter((field) => '$' in field);
 }
 
 /**
@@ -90,7 +87,7 @@ export function getRecordFiletype(record) {
   const filetypeMappingTable = {
     'application/pdf': 'PDF',
     'text/html': 'HTML',
-    'audio/mp3': 'MP3'
+    'audio/mp3': 'MP3',
   };
 
   const validFiletypeDefinitions = Object.keys(filetypeMappingTable);
@@ -102,8 +99,8 @@ export function getRecordFiletype(record) {
   }
 
   const recordFiletype = record['kk:file']
-    .filter(field => '$' in field && field.$.type) // Filter entries who do not have mandatory field
-    .find(field => validFiletypeDefinitions.includes(field.$.type));
+    .filter((field) => '$' in field && field.$.type) // Filter entries who do not have mandatory field
+    .find((field) => validFiletypeDefinitions.includes(field.$.type));
 
   const selectedFiletype = recordFiletype ? recordFiletype.$.type : defaultFiletype;
   return filetypeMappingTable[selectedFiletype];
@@ -137,25 +134,22 @@ export function getSystemId(value) {
 
   const [, prefix] = parts;
 
-  return {source: result.source, systemId: result.systemId, prefix};
-
+  return { source: result.source, systemId: result.systemId, prefix };
 
   function parseHttp(value) {
     const baseUrlRegex = /https?:\/\/(?<source>[^?#/]+)/u;
     const httpItemRegexId = /handle(?<itemId>\/[0-9a-zA-Z]+\/[^/]+$)/u;
 
-    const {source} = value.match(baseUrlRegex) ? value.match(baseUrlRegex).groups : {source: null};
-    const {itemId} = value.match(httpItemRegexId) ? value.match(httpItemRegexId).groups : {itemId: null};
+    const { source } = value.match(baseUrlRegex) ? value.match(baseUrlRegex).groups : { source: null };
+    const { itemId } = value.match(httpItemRegexId) ? value.match(httpItemRegexId).groups : { itemId: null };
 
     if (source && itemId) {
       const nonPrefixedSource = source.replace(/^www\./, '');
-      return {source: nonPrefixedSource, systemId: itemId};
+      return { source: nonPrefixedSource, systemId: itemId };
     }
 
     return false;
   }
-
-
 
   function parseOai(value) {
     const oaiItemRegexId = /(?<itemId>[0-9a-zA-Z]+\/[^/]+$)/u;
@@ -168,16 +162,15 @@ export function getSystemId(value) {
     const source = parts[1];
     const itemValue = parts[2];
 
-    const {itemId} = itemValue.match(oaiItemRegexId) ? itemValue.match(oaiItemRegexId).groups : {itemId: null};
+    const { itemId } = itemValue.match(oaiItemRegexId) ? itemValue.match(oaiItemRegexId).groups : { itemId: null };
 
     if (source && itemId) {
       const nonPrefixedSource = source.replace(/^www\./, '');
-      return {source: nonPrefixedSource, systemId: `/${itemId}`};
+      return { source: nonPrefixedSource, systemId: `/${itemId}` };
     }
 
     return false;
   }
-
 }
 
 /**
@@ -195,7 +188,7 @@ export function isValidLink(value) {
  * @param {Object} ValueInterface containing getFieldValues function
  * @returns {boolean} true if record contains dc.type.ontasot fields, false if not
  */
-export function hasLevels({getFields}) {
+export function hasLevels({ getFields }) {
   const fields = getFields('dc.type.ontasot');
   return fields.length > 0;
 }
@@ -206,7 +199,7 @@ export function hasLevels({getFields}) {
  * @returns {string} Undefined if cannot find finnish value, otherwise parsed the found value
  */
 export function extractFinnishTerm(value) {
-  const result = (/(?<a>^fi|\|fi)=(?<b>.[^|]+)/u).exec(value);
+  const result = /(?<a>^fi|\|fi)=(?<b>.[^|]+)/u.exec(value);
   return result && result.length === 3 ? result[2].trim() : undefined;
 }
 
@@ -215,19 +208,18 @@ export function extractFinnishTerm(value) {
  * @param {Object} ValueInterface containing getFields function
  * @returns {boolean} true if record considers dissertation, false if not
  */
-export function isDissertation({getFieldValues}) {
+export function isDissertation({ getFieldValues }) {
   const validDissertationValues = ['artikkeliväitöskirja', 'esseeväitöskirja', 'monografiaväitöskirja', 'väitöskirja'];
   const values = getFieldValues('dc.type.ontasot');
 
   if (values.length > 0) {
-    return values.some(v => validDissertationValues.some(validValue => parseTerm(v) === validValue));
+    return values.some((v) => validDissertationValues.some((validValue) => parseTerm(v) === validValue));
   }
 
   return false;
 
-
   function parseTerm(value) {
-    if (value.match(/fi=/ui)) {
+    if (value.match(/fi=/iu)) {
       return extractFinnishTerm(value).toLowerCase();
     }
 
@@ -246,12 +238,12 @@ export function parseHeaderInformation(header) {
 
   return {
     identifier: parseIdentifier(identifier),
-    dateHarvested
+    dateHarvested,
   };
 
   function parseIdentifier(identifierValue) {
-    const {source, systemId} = getSystemId(identifierValue);
-    return {source, uniqueIdentifier: systemId};
+    const { source, systemId } = getSystemId(identifierValue);
+    return { source, uniqueIdentifier: systemId };
   }
 }
 
@@ -312,7 +304,7 @@ export function getAllValuesInContext(context, ...path) {
  * @param {Object} ValueInterface containing getFields function
  * @returns {boolean} true if publication is open access, othwerwise false
  */
-export function isOpenAccess({getFieldValues}) {
+export function isOpenAccess({ getFieldValues }) {
   const openAccessValues = [
     'openAccess',
     'OpenAccess',
@@ -321,7 +313,7 @@ export function isOpenAccess({getFieldValues}) {
     'Avoin',
     'Aineisto on vapaasti saatavissa',
     'Available on the Internet',
-    'Kaikille avoin'
+    'Kaikille avoin',
   ];
 
   const dcAccessLevelFields = getFieldValues('dc.rights.accesslevel');
@@ -329,7 +321,9 @@ export function isOpenAccess({getFieldValues}) {
 
   const accessFieldsValues = [...dcAccessLevelFields, ...dcAccessRightsFields];
   const accessRightsInfoDoesNotExist = accessFieldsValues.length === 0;
-  const accessFieldsContainsOpenAccessValue = openAccessValues.some(openAccessValue => accessFieldsValues.includes(openAccessValue));
+  const accessFieldsContainsOpenAccessValue = openAccessValues.some((openAccessValue) =>
+    accessFieldsValues.includes(openAccessValue),
+  );
 
   return accessRightsInfoDoesNotExist || accessFieldsContainsOpenAccessValue;
 }
@@ -338,24 +332,24 @@ export function isOpenAccess({getFieldValues}) {
  * Wrapper for language getters. Prioritizes dc.language.iso > dc.title.$.language > language detection from title text
  * @returns Lang code as it was if seems valid, otherwise ISO 639-2B lang code or null if not found
  */
-export function getLanguage({getFields, getFieldValues}) {
+export function getLanguage({ getFields, getFieldValues }) {
   const languageIsoValues = getFieldValues('dc.language.iso');
   if (languageIsoValues.length > 0) {
     return formatLanguage(languageIsoValues[0]);
   }
 
-  const titleLanguage = getTitleLanguage({getFields});
+  const titleLanguage = getTitleLanguage({ getFields });
   if (titleLanguage) {
     return titleLanguage;
   }
 
-  return detectLanguage({getFieldValues});
+  return detectLanguage({ getFieldValues });
 }
 
 /**
  * Getter for title language. May return only fin/eng/swe or null if language attribute cannot be found/value is not one of known valid values.
  */
-export function getTitleLanguage({getFields}) {
+export function getTitleLanguage({ getFields }) {
   const validLangs = ['en', 'sv', 'fi'];
 
   const fields = getFields('dc.title');
@@ -367,7 +361,7 @@ export function getTitleLanguage({getFields}) {
  * Detect title language using language detection. Returns only fin/eng/swe or null.
  */
 
-export function detectLanguage({getFieldValues}) {
+export function detectLanguage({ getFieldValues }) {
   const validLangs = ['eng', 'swe', 'fin'];
 
   const lngDetector = new LanguageDetect();
@@ -409,7 +403,7 @@ export function capitalizeValue(value) {
  * @param {string} urn - URN value
  */
 export function fixUrnValue(urn) {
-  const isHttpUrn = (/^http:\/\/urn.fi/u).test(urn);
+  const isHttpUrn = /^http:\/\/urn.fi/u.test(urn);
   if (!isHttpUrn) {
     return urn;
   }

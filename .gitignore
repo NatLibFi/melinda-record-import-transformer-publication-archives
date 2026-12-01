@@ -16,3 +16,6 @@ data
 
 # Ignore VScode workspace
 .vscode
+
+# Custom agent instructions (for now)
+AGENTS.md

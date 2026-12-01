@@ -1,4 +1,4 @@
 export const AUTHOR_ROLES = {
   AUTHOR: 'AUTHOR',
-  EDITOR: 'EDITOR'
+  EDITOR: 'EDITOR',
 };

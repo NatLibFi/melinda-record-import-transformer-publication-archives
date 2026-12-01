@@ -1,9 +1,9 @@
 [
   {
-    "tag": "SID", "ind1": "", "ind2": "",
+    "tag": "SID",
     "subfields": [
-      {"code": "c", "value": "/10024/456"},
-      {"code": "b", "value": "fooba"}
+      { "code": "c", "value": "/10024/456" },
+      { "code": "b", "value": "fooba" }
     ]
   }
 ]

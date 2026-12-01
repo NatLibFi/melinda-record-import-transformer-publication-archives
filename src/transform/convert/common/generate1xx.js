@@ -1,4 +1,4 @@
-import {getContributors, getRecordTitle, translateAuthorRole, translateIso6931Lang} from "../../record-utils.js";
+import { getContributors, getRecordTitle, translateAuthorRole, translateIso6931Lang } from '../../record-utils.js';
 
 /**
  * Generates f100 if main author is available and is not group author
@@ -12,16 +12,18 @@ export function generate100(valueInterface) {
     return [];
   }
 
-  const {mainAuthor} = contributors;
+  const { mainAuthor } = contributors;
 
-  return [{
-    tag: '100',
-    ind1: mainAuthor.isNameInverted ? '1' : '0',
-    subfields: [
-      {code: 'a', value: `${mainAuthor.name},`},
-      {code: 'e', value: `${translateAuthorRole(mainAuthor.role)}.`}
-    ]
-  }];
+  return [
+    {
+      tag: '100',
+      ind1: mainAuthor.isNameInverted ? '1' : '0',
+      subfields: [
+        { code: 'a', value: `${mainAuthor.name},` },
+        { code: 'e', value: `${translateAuthorRole(mainAuthor.role)}.` },
+      ],
+    },
+  ];
 }
 
 /**
@@ -36,17 +38,18 @@ export function generate110(valueInterface) {
     return [];
   }
 
-  const {mainAuthor} = contributors;
-  const ind1 = mainAuthor.isNameInverted ? '1' : '0';
+  const { mainAuthor } = contributors;
 
-  return [{
-    tag: '110',
-    ind1: '1',
-    subfields: [
-      {code: 'a', value: `${mainAuthor.name},`},
-      {code: 'e', value: `${translateAuthorRole(mainAuthor.role)}.`}
-    ]
-  }];
+  return [
+    {
+      tag: '110',
+      ind1: '1',
+      subfields: [
+        { code: 'a', value: `${mainAuthor.name},` },
+        { code: 'e', value: `${translateAuthorRole(mainAuthor.role)}.` },
+      ],
+    },
+  ];
 }
 
 /**
@@ -56,28 +59,27 @@ export function generate110(valueInterface) {
  */
 export function generate130(valueInterface) {
   const contributors = getContributors(valueInterface);
-  const {title, subtitle} = getRecordTitle(valueInterface);
-
+  const { title } = getRecordTitle(valueInterface);
 
   if (contributors.mainAuthor || !title) {
     return [];
   }
 
-  const subfields = [{code: 'a', value: `${title}.`}];
+  const subfields = [{ code: 'a', value: `${title}.` }];
 
   // If language is available, add it to $l
   const [language] = valueInterface.getFieldValues('dc.language.iso');
   const translatedLanguage = language ? translateIso6931Lang(language) : null;
 
   if (translatedLanguage) {
-    subfields.push({code: 'l', value: translatedLanguage});
+    subfields.push({ code: 'l', value: translatedLanguage });
   }
 
   return [
     {
       tag: '130',
       ind1: '0', // ind1 properly generated in validation phase by marc-record-validators-melinda:IndicatorFixes,
-      subfields
-    }
+      subfields,
+    },
   ];
 }

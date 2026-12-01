@@ -1,5 +1,6 @@
-import {getSystemId} from '../util/index.js';
-import {sourceConfig} from '../../../source-constants.js';
+import { sourceConfig } from '../../../source-constants.js';
+
+import { getSystemId } from '../util/index.js';
 
 /**
  * Generates field SID ($b, $c).
@@ -10,7 +11,7 @@ import {sourceConfig} from '../../../source-constants.js';
  * @param {boolean} returnDebugString whether to return MARC field or debug string
  * @returns Empty array or array containing field 856 ($u, $y)
  */
-export function generateSID(harvestSource, {getFieldValues}, returnDebugString = false) {
+export function generateSID(harvestSource, { getFieldValues }, returnDebugString = false) {
   const values = getFieldValues('dc.identifier.uri');
   const oldValues = getFieldValues('dc.source.identifier');
 
@@ -21,19 +22,27 @@ export function generateSID(harvestSource, {getFieldValues}, returnDebugString =
 
     if (result && Object.keys(sourceConfig).includes(result?.source)) {
       const sourceSidValue = sourceConfig[result.source].fSID[result.prefix]; // NB: confirming that key exists happens in transformation-level
-      return acc.concat({sourceSidValue, systemId: result.systemId});
+      return acc.concat({ sourceSidValue, systemId: result.systemId });
     }
     return acc;
   }, []);
 
   // Return type depends whether information is used for debugging or MARC record
-  return validSidValues.length > 0 ? validSidValues.map(v => {
-    if (returnDebugString) {
-      return `(${v.sourceSidValue})${v.systemId}`;
-    }
+  return validSidValues.length > 0
+    ? validSidValues.map((v) => {
+        if (returnDebugString) {
+          return `(${v.sourceSidValue})${v.systemId}`;
+        }
 
-    return {tag: 'SID', ind1: '', ind2: '', subfields: [{code: 'c', value: v.systemId}, {code: 'b', value: v.sourceSidValue}]};
-  }) : [];
+        return {
+          tag: 'SID',
+          subfields: [
+            { code: 'c', value: v.systemId },
+            { code: 'b', value: v.sourceSidValue },
+          ],
+        };
+      })
+    : [];
 }
 
 /**
@@ -43,8 +52,8 @@ export function generateSID(harvestSource, {getFieldValues}, returnDebugString =
 export function generateLOW() {
   return [
     {
-      tag: 'LOW', ind1: '', ind2: '',
-      subfields: [{code: 'a', value: 'FIKKA'}]
-    }
+      tag: 'LOW',
+      subfields: [{ code: 'a', value: 'FIKKA' }],
+    },
   ];
 }

@@ -1,9 +1,8 @@
-import {handleInterrupt, createLogger} from '@natlibfi/melinda-backend-commons';
+import { handleInterrupt, createLogger } from '@natlibfi/melinda-commons';
 
-import {startApp} from './app.js';
-
+import packageJson from '../package.json' with { type: 'json' };
+import { startApp } from './app.js';
 import * as config from './config.js';
-import packageJson from '../package.json' with {type: 'json'};
 
 run();
 
@@ -18,19 +17,19 @@ async function run() {
     process
       .on('SIGTERM', handleSignal)
       .on('SIGINT', handleInterrupt)
-      .on('uncaughtException', ({stack}) => {
-        handleTermination({code: 1, message: stack});
+      .on('uncaughtException', ({ stack }) => {
+        handleTermination({ code: 1, message: stack });
       })
-      .on('unhandledRejection', ({stack}) => {
-        handleTermination({code: 1, message: stack});
+      .on('unhandledRejection', ({ stack }) => {
+        handleTermination({ code: 1, message: stack });
       });
 
     function handleSignal(signal) {
-      handleTermination({code: 1, message: `Received ${signal}`});
+      handleTermination({ code: 1, message: `Received ${signal}` });
     }
   }
 
-  function handleTermination({code = 0, message = false}) {
+  function handleTermination({ code = 0, message = false }) {
     logMessage(message);
 
     process.exit(code);

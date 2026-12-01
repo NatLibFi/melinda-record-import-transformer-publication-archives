@@ -1,40 +1,40 @@
-import {createHash} from 'crypto';
+import { createHash } from 'crypto';
 
-import {clone} from '@natlibfi/melinda-commons';
-import {MarcRecord} from '@natlibfi/marc-record';
+import { MarcRecord } from '@natlibfi/marc-record';
+import { clone } from '@natlibfi/melinda-commons';
 
-import {fixUrnValue, isOpenAccess, isValidLink} from '../util/index.js';
-import {sourceConfig} from '../../../source-constants.js';
+import { sourceConfig } from '../../../source-constants.js';
+
+import { fixUrnValue, isOpenAccess, isValidLink } from '../util/index.js';
 
 /**
  * Generates field 856 ($u, $y: optional).
  * @param {Object} ValueInterface containing getFieldValues function
  * @returns Empty array or array containing field 856 ($u, $y)
  */
-export function generate856({getFieldValues}) {
+export function generate856({ getFieldValues }) {
   /**
    * Generation prioritization if open access fields are to be generated:
    *   1. If dc.identifier.urn has value(s), generate subfields using all these values
    *   2. If dc.identifier.doi has value(s), generate subfields using all these values
-  */
-  const openAccess = isOpenAccess({getFieldValues});
+   */
+  const openAccess = isOpenAccess({ getFieldValues });
 
   if (openAccess) {
-    const subfields = generateSubfields({getFieldValues});
-    return subfields.length > 0 ? [{tag: '856', ind1: '4', ind2: '0', subfields}] : [];
+    const subfields = generateSubfields({ getFieldValues });
+    return subfields.length > 0 ? [{ tag: '856', ind1: '4', ind2: '0', subfields }] : [];
   }
 
   return [];
 
-
-  function generateSubfields({getFieldValues}) {
-    const linkSubfields = generateLinkSubfields({getFieldValues});
-    return linkSubfields.length > 0 ? linkSubfields.concat({code: 'y', value: 'Linkki verkkoaineistoon'}) : [];
+  function generateSubfields({ getFieldValues }) {
+    const linkSubfields = generateLinkSubfields({ getFieldValues });
+    return linkSubfields.length > 0 ? linkSubfields.concat({ code: 'y', value: 'Linkki verkkoaineistoon' }) : [];
   }
 
-  function generateLinkSubfields({getFieldValues}) {
-    const urn = generateUrn({getFieldValues});
-    const doi = generateU('dc.identifier.doi', {getFieldValues});
+  function generateLinkSubfields({ getFieldValues }) {
+    const urn = generateUrn({ getFieldValues });
+    const doi = generateU('dc.identifier.doi', { getFieldValues });
 
     if (urn.length > 0) {
       return urn;
@@ -43,26 +43,26 @@ export function generate856({getFieldValues}) {
     return doi;
 
     // NB: URN needs to be in proper format (http|https://urn.fi/<value>) or otherwise it will not be used in subfield generation
-    function generateUrn({getFieldValues}) {
+    function generateUrn({ getFieldValues }) {
       const values = getFieldValues('dc.identifier.urn');
       return values
         .filter(urnIsValid)
         .map(mapUrnValue)
-        .map(v => ({code: 'u', value: v}));
+        .map((v) => ({ code: 'u', value: v }));
     }
 
-    function generateU(path, {getFieldValues}) {
+    function generateU(path, { getFieldValues }) {
       const values = getFieldValues(path);
-      return values.filter(value => isValidLink(value)).map(value => ({code: 'u', value}));
+      return values.filter((value) => isValidLink(value)).map((value) => ({ code: 'u', value }));
     }
   }
 
   function urnIsValid(urn) {
-    return (/^https?:\/\/urn.fi\//u).test(urn) || (/^URN:/u).test(urn);
+    return /^https?:\/\/urn.fi\//u.test(urn) || /^URN:/u.test(urn);
   }
 
   function mapUrnValue(urn) {
-    return (/^https?:\/\/urn.fi\//u).test(urn) ? fixUrnValue(urn) : `https://urn.fi/${urn}`;
+    return /^https?:\/\/urn.fi\//u.test(urn) ? fixUrnValue(urn) : `https://urn.fi/${urn}`;
   }
 }
 
@@ -83,17 +83,16 @@ export function generate884(harvestSource, moment, marcRecord) {
 
   return [
     {
-      tag: '884', ind1: '', ind2: '',
+      tag: '884',
       subfields: [
-        {code: 'a', value: 'Dublin Core to MARC transformation'},
-        {code: 'g', value: moment().format('YYYYMMDD')},
-        {code: 'k', value: `${sourceConfig[harvestSource].f884}:${hash}`}, // NB: transform-level checks that key exists
-        {code: 'q', value: 'FI-NL'},
-        {code: '5', value: 'MELINDA'}
-      ]
-    }
+        { code: 'a', value: 'Dublin Core to MARC transformation' },
+        { code: 'g', value: moment().format('YYYYMMDD') },
+        { code: 'k', value: `${sourceConfig[harvestSource].f884}:${hash}` }, // NB: transform-level checks that key exists
+        { code: 'q', value: 'FI-NL' },
+        { code: '5', value: 'MELINDA' },
+      ],
+    },
   ];
-
 
   function emptyCreationDate(record) {
     const [f008] = record.pop(/008/u);
@@ -102,7 +101,7 @@ export function generate884(harvestSource, moment, marcRecord) {
     // This propably should be configurable
     const newF008 = {
       tag: f008.tag,
-      value: `000000${f008.value.substring(6)}`
+      value: `000000${f008.value.substring(6)}`,
     };
 
     record.insertFields([newF008]);

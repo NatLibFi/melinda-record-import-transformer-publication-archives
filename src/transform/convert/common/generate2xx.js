@@ -1,4 +1,5 @@
 import { getContributors, getRecordTitle, translateIso6931Lang } from '../../record-utils.js';
+
 import { capitalizeValue } from '../util/index.js';
 
 /**
@@ -29,8 +30,8 @@ export function generate240(valueInterface) {
       tag: '240',
       ind1: '1',
       ind2: '0', // ind2 properly generated in validation phase by marc-record-validators-melinda:IndicatorFixes,
-      subfields
-    }
+      subfields,
+    },
   ];
 }
 
@@ -52,7 +53,17 @@ export function generate245(valueInterface) {
   }
 
   return subtitle
-    ? [{ tag: '245', ind1, ind2, subfields: [{ code: 'a', value: `${title} :` }, { code: 'b', value: `${subtitle}.` }] }]
+    ? [
+        {
+          tag: '245',
+          ind1,
+          ind2,
+          subfields: [
+            { code: 'a', value: `${title} :` },
+            { code: 'b', value: `${subtitle}.` },
+          ],
+        },
+      ]
     : [{ tag: '245', ind1, ind2, subfields: [{ code: 'a', value: `${title}.` }] }];
 }
 
@@ -63,9 +74,11 @@ export function generate245(valueInterface) {
  */
 export function generate246({ getFieldValues }) {
   const values = getFieldValues('dc.title.alternative');
-  return values.map(value => ({
-    tag: '246', ind1: '1', ind2: '3',
-    subfields: [{ code: 'a', value: value }]
+  return values.map((value) => ({
+    tag: '246',
+    ind1: '1',
+    ind2: '3',
+    subfields: [{ code: 'a', value: value }],
   }));
 }
 
@@ -76,9 +89,9 @@ export function generate246({ getFieldValues }) {
  */
 export function generate250({ getFieldValues }) {
   const values = getFieldValues('dc.description.edition');
-  return values.map(value => ({
-    tag: '250', ind1: '', ind2: '',
-    subfields: [{ code: 'a', value }]
+  return values.map((value) => ({
+    tag: '250',
+    subfields: [{ code: 'a', value }],
   }));
 }
 
@@ -95,13 +108,14 @@ export function generate264({ getFields, getFieldValues }, titleLanguage) {
   if (subfields.length > 0) {
     return [
       {
-        tag: '264', ind2: '1', subfields
-      }
+        tag: '264',
+        ind2: '1',
+        subfields,
+      },
     ];
   }
 
   return [];
-
 
   function generateSubfields(titleLanguage) {
     const subfieldA = generateSubfieldA();
@@ -116,9 +130,11 @@ export function generate264({ getFields, getFieldValues }, titleLanguage) {
       const dcPublisherCityOfPublicationValues = getFieldValues('dc.publisher.x-cityofpublication');
 
       const values = dcPublisherPlaceValues.length > 0 ? dcPublisherPlaceValues : dcPublisherCityOfPublicationValues;
-      const filteredValues = values.filter(v => !(/^[a-z]{2}$/).test(v)); // hacky way to filter majority of country codes
+      const filteredValues = values.filter((v) => !/^[a-z]{2}$/.test(v)); // hacky way to filter majority of country codes
 
-      return filteredValues.length > 0 ? [{ code: 'a', value: `${filteredValues[0]} :` }] : unknownPublisherPlaceSubfield;
+      return filteredValues.length > 0
+        ? [{ code: 'a', value: `${filteredValues[0]} :` }]
+        : unknownPublisherPlaceSubfield;
     }
 
     function generateSubfieldB(hasSubfieldC, titleLanguage) {
@@ -130,7 +146,7 @@ export function generate264({ getFields, getFieldValues }, titleLanguage) {
         return unknownPublisherSubfield;
       }
 
-      const languageVersionValue = titleLanguage ? fields.find(f => f.$.language === titleLanguage) : false;
+      const languageVersionValue = titleLanguage ? fields.find((f) => f.$.language === titleLanguage) : false;
       const fieldValue = languageVersionValue ? languageVersionValue.$.value : fields[0].$.value;
       const capitalizedFieldValue = capitalizeValue(fieldValue);
 
@@ -140,7 +156,6 @@ export function generate264({ getFields, getFieldValues }, titleLanguage) {
 
       return [{ code: 'b', value: `${capitalizedFieldValue},` }];
     }
-
 
     /**
      * Generates f264 $c from first encountered dc.date.issued that is in format of one of following:
@@ -152,13 +167,12 @@ export function generate264({ getFields, getFieldValues }, titleLanguage) {
       const unknownPublishingTimeSubfield = [{ code: 'c', value: '[julkaisuaika tuntematon]' }];
 
       const dcValues = getFieldValues('dc.date.issued');
-      const validValues = dcValues.map(getYear).filter(v => v !== null);
+      const validValues = dcValues.map(getYear).filter((v) => v !== null);
 
       return validValues.length > 0 ? [{ code: 'c', value: `${validValues[0]}.` }] : unknownPublishingTimeSubfield;
 
-
       function getYear(v) {
-        const valueIsValid = (/^\d{4}(-\d\d){0,2}$/u).test(v);
+        const valueIsValid = /^\d{4}(-\d\d){0,2}$/u.test(v);
         if (!valueIsValid) {
           return null;
         }
