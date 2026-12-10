@@ -1,10 +1,10 @@
 [
   {
-    "tag": "338", "ind1": "", "ind2": "",
+    "tag": "338",
     "subfields": [
-      {"code": "a", "value": "verkkoaineisto"},
-      {"code": "b", "value": "cr"},
-      {"code": "2", "value": "rdacarrier"}
+      { "code": "a", "value": "verkkoaineisto" },
+      { "code": "b", "value": "cr" },
+      { "code": "2", "value": "rdacarrier" }
     ]
   }
 ]

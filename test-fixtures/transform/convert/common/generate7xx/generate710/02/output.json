@@ -1,16 +1,18 @@
 [
-    {
-    "tag": "710", "ind1": "1",
+  {
+    "tag": "710",
+    "ind1": "1",
     "subfields": [
-      {"code": "a", "value": "Ryhmä Foo,"},
-      {"code": "e", "value": "kirjoittaja."}
+      { "code": "a", "value": "Ryhmä Foo," },
+      { "code": "e", "value": "kirjoittaja." }
     ]
   },
   {
-    "tag": "710", "ind1": "1",
+    "tag": "710",
+    "ind1": "1",
     "subfields": [
-      {"code": "a", "value": "Ryhmä Bar,"},
-      {"code": "e", "value": "toimittaja."}
+      { "code": "a", "value": "Ryhmä Bar," },
+      { "code": "e", "value": "toimittaja." }
     ]
   }
 ]

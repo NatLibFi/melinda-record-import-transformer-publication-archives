@@ -8,16 +8,16 @@ import ConversionError from '../convert/conversionError.js';
  * @param {boolean|string} [param0.notAfterYear=false] Year limiter to pass records before specified year
  * @returns Object containing filter and its name
  */
-export function filterByIssuedYear({active = false, notBeforeYear = false, notAfterYear = false}) {
+export function filterByIssuedYear({ active = false, notBeforeYear = false, notAfterYear = false }) {
   if (active) {
     return {
       filter,
-      name: 'filterByIssuedYear'
+      name: 'filterByIssuedYear',
     };
   }
   return false;
 
-  function filter({getFieldValues}, debugInfo = {}) {
+  function filter({ getFieldValues }, debugInfo = {}) {
     const filterBeforeMissing = !notBeforeYear || isNaN(notBeforeYear);
     const filterAfterMissing = !notAfterYear || isNaN(notAfterYear);
     const filterConfigMissing = filterBeforeMissing && filterAfterMissing;
@@ -28,8 +28,8 @@ export function filterByIssuedYear({active = false, notBeforeYear = false, notAf
     }
 
     const values = getFieldValues('dc.date.issued');
-    const issuedYears = values.map(v => v.length >= 4 ? Number(v.slice(0, 4)) : false);
-    const {identifiers, title} = debugInfo;
+    const issuedYears = values.map((v) => (v.length >= 4 ? Number(v.slice(0, 4)) : false));
+    const { identifiers, title } = debugInfo;
 
     // Do not filter if there is no year information available
     if (issuedYears.length === 0) {
@@ -39,11 +39,14 @@ export function filterByIssuedYear({active = false, notBeforeYear = false, notAf
     const useFilterBefore = !filterBeforeMissing;
     const useFilterAfter = !filterAfterMissing;
 
-    const tooEarly = useFilterBefore && issuedYears.some(v => Number(v) < notBeforeYear);
-    const tooLate = useFilterAfter && issuedYears.some(v => Number(v) > notAfterYear);
+    const tooEarly = useFilterBefore && issuedYears.some((v) => Number(v) < notBeforeYear);
+    const tooLate = useFilterAfter && issuedYears.some((v) => Number(v) > notAfterYear);
 
     if (tooEarly || tooLate) {
-      throw new ConversionError({identifiers, title}, `Filter: Date issued information (${JSON.stringify(issuedYears)}) matches filter configuration (${notBeforeYear} < X < ${notAfterYear})`);
+      throw new ConversionError(
+        { identifiers, title },
+        `Filter: Date issued information (${JSON.stringify(issuedYears)}) matches filter configuration (${notBeforeYear} < X < ${notAfterYear})`,
+      );
     }
 
     return;

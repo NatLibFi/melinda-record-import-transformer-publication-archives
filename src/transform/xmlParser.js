@@ -1,14 +1,15 @@
-import {Parser} from 'xml2js';
 import xmlFlowPkg from 'xml-flow';
+import { Parser } from 'xml2js';
+
 import ConversionError from './convert/conversionError.js';
 
 /**
  * Convert XML to JS object
  * @param {object} node Read XML node as object
  * @returns Parsed JS object
-*/
+ */
 export function convertToObject(node) {
-  const {toXml} = xmlFlowPkg;
+  const { toXml } = xmlFlowPkg;
   const str = toXml(node);
   const fixedString = fixHtmlEntities(str);
 
@@ -30,9 +31,7 @@ export function convertToObject(node) {
 
 // XML parser cannot handle characters such as ", &, etc.
 function fixHtmlEntities(str) {
-  return str
-    .replaceAll('&', '&amp;')
-    .replaceAll('\\"', '&quot;'); // NB: if you do it other way around, the amp replaceAll will break all other transformations
+  return str.replaceAll('&', '&amp;').replaceAll('\\"', '&quot;'); // NB: if you do it other way around, the amp replaceAll will break all other transformations
 }
 
 export function getMetadataHeader(xmlObjectRecordHeader) {

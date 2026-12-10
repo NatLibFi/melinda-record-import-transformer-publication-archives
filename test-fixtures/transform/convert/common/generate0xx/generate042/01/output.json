@@ -1,8 +1,6 @@
 [
   {
-    "tag": "042", "ind1": "", "ind2": "",
-    "subfields": [
-      {"code": "a", "value": "finb"}
-    ]
+    "tag": "042",
+    "subfields": [{ "code": "a", "value": "finb" }]
   }
 ]

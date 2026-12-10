@@ -1,8 +1,6 @@
 [
   {
-    "tag": "300", "ind1": "", "ind2": "",
-    "subfields": [
-      {"code": "a", "value": "1 verkkoaineisto (1 sivu)"}
-    ]
+    "tag": "300",
+    "subfields": [{ "code": "a", "value": "1 verkkoaineisto (1 sivu)" }]
   }
 ]

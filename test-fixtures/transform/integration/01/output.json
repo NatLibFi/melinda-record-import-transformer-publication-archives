@@ -214,6 +214,10 @@
           {
             "code": "2",
             "value": "sapdv"
+          },
+          {
+            "code": "7",
+            "value": "(dpeaa)kustantaja"
           }
         ]
       },
@@ -425,7 +429,7 @@
           },
           {
             "code": "k",
-            "value": "MELINDA_RECORD_IMPORT_REPO:FOOBAR:de4a2bc86b0ead626c775b6ade30ac315d784eb2bfb355cdebbcb4631168fc40"
+            "value": "MELINDA_RECORD_IMPORT_REPO:FOOBAR:9670e4595a706204a1fe5b168d9dc170dd210e2e0ee71e86910025d38bb9d7e9"
           },
           {
             "code": "q",

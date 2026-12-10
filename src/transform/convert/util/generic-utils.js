@@ -1,11 +1,10 @@
-
 /**
  * Deduplicate array of primitives
  * @param {string[]|number[]} inputArray - array containing input which is of primitive type (e.g., string, int)
  * @returns {string[]|number[]} deduplicated array
  */
 export function deduplicatePrimitives(inputArray) {
-  return inputArray.reduce((prev, next) => prev.includes(next) ? prev : [...prev, next], []);
+  return inputArray.reduce((prev, next) => (prev.includes(next) ? prev : [...prev, next]), []);
 }
 
 /**
@@ -17,7 +16,7 @@ export function deduplicatePrimitives(inputArray) {
 export function deduplicateObjects(inputArray, deduplicateKey) {
   return inputArray.reduce((prev, next) => {
     const currentEntryKeyVal = next[deduplicateKey];
-    const containsEntry = prev.find(entry => entry[deduplicateKey] === currentEntryKeyVal);
+    const containsEntry = prev.find((entry) => entry[deduplicateKey] === currentEntryKeyVal);
 
     if (containsEntry) {
       return prev;

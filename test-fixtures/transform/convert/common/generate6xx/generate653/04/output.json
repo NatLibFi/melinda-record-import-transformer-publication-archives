@@ -1,8 +1,6 @@
 [
   {
-    "tag": "653", "ind1": "", "ind2": "",
-    "subfields": [
-      {"code": "a", "value": "example keyword"}
-    ]
+    "tag": "653",
+    "subfields": [{ "code": "a", "value": "example keyword" }]
   }
 ]

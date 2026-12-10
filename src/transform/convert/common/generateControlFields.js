@@ -13,8 +13,9 @@ export function generateLDR() {
 export function generate007() {
   return [
     {
-      tag: '007', value: 'cr |||||||||||'
-    }
+      tag: '007',
+      value: 'cr |||||||||||',
+    },
   ];
 }
 
@@ -29,7 +30,7 @@ export function generate007() {
  * @param {Object} moment Moment instance to be used for date generation
  * @returns Field 008 as string
  */
-export function generate008({getFields, getFieldValues}, language, moment) {
+export function generate008({ getFields, getFieldValues }, language, moment) {
   const timestamp = generateTimestamp();
   const date = generateDate();
   const country = generateCountry();
@@ -39,8 +40,8 @@ export function generate008({getFields, getFieldValues}, language, moment) {
   return [
     {
       tag: '008',
-      value: `${timestamp}s${date}    ${country} |||||o${contentNature}|||| ||${lng} c`
-    }
+      value: `${timestamp}s${date}    ${country} |||||o${contentNature}|||| ||${lng} c`,
+    },
   ];
 
   function generateTimestamp() {

@@ -8,7 +8,7 @@ import {
   Punctuation,
   RemoveDuplicateDataFields,
   IndicatorFixes,
-  FieldExclusion
+  FieldExclusion,
 } from '@natlibfi/marc-record-validators-melinda';
 
 export default () => {
@@ -17,19 +17,19 @@ export default () => {
 
   const validators = [
     EmptyFields(),
-    IsbnIssn({hyphenateISBN: true}),
+    IsbnIssn({ hyphenateISBN: true }),
     IndicatorFixes(),
     isLegalDeposit ? Urn(isLegalDeposit) : undefined,
     isLegalDeposit ? AccessRights() : undefined,
     FieldExclusion([
       {
-        tag: /^520$/u
-      }
+        tag: /^520$/u,
+      },
     ]),
     EndingPunctuation(),
     Punctuation(),
-    RemoveDuplicateDataFields()
-  ].filter(v => v !== undefined);
+    RemoveDuplicateDataFields(),
+  ].filter((v) => v !== undefined);
 
   const validate = validateFactory(validators);
 

@@ -31,33 +31,35 @@ export function getContributors({ getFieldValues }) {
   }));
 
   // Construct full authorinfo package by combining all gathered information
-  return creators.concat(authors, editors, groupAuthors).reduce((p, author) => {
-    const nameImpliesEditorRole = isEditor(author.name);
+  return creators.concat(authors, editors, groupAuthors).reduce(
+    (p, author) => {
+      const nameImpliesEditorRole = isEditor(author.name);
 
-    const processedAuthorName = processAuthorName(author.name);
-    // Note: always use processed author name version here!
-    const isNameInverted = getIsNameInverted(processedAuthorName, author.groupAuthor);
+      const processedAuthorName = processAuthorName(author.name);
+      // Note: always use processed author name version here!
+      const isNameInverted = getIsNameInverted(processedAuthorName, author.groupAuthor);
 
-    const authorInfo = {
-      name: processedAuthorName,
-      isNameInverted,
-      role: nameImpliesEditorRole ? AUTHOR_ROLES.EDITOR : author.role,
-      isGroupAuthor: author.isGroupAuthor,
-    };
+      const authorInfo = {
+        name: processedAuthorName,
+        isNameInverted,
+        role: nameImpliesEditorRole ? AUTHOR_ROLES.EDITOR : author.role,
+        isGroupAuthor: author.isGroupAuthor,
+      };
 
-    // Disallow contributor entries without sufficient name information
-    if (!authorInfo.name || authorInfo.name.length < 2) {
-      return p;
-    }
+      // Disallow contributor entries without sufficient name information
+      if (!authorInfo.name || authorInfo.name.length < 2) {
+        return p;
+      }
 
-    const canBeMainAuthor = authorInfo.role === AUTHOR_ROLES.AUTHOR;
-    if (!p.mainAuthor && canBeMainAuthor) {
-      return { mainAuthor: authorInfo, contributors: p.contributors };
-    }
+      const canBeMainAuthor = authorInfo.role === AUTHOR_ROLES.AUTHOR;
+      if (!p.mainAuthor && canBeMainAuthor) {
+        return { mainAuthor: authorInfo, contributors: p.contributors };
+      }
 
-    return { mainAuthor: p.mainAuthor, contributors: p.contributors.concat(authorInfo) };
-  }, { mainAuthor: null, contributors: [] });
-
+      return { mainAuthor: p.mainAuthor, contributors: p.contributors.concat(authorInfo) };
+    },
+    { mainAuthor: null, contributors: [] },
+  );
 
   function getIsNameInverted(name, isGroupAuthor) {
     // If name contains comma and is not group author, name is evaluated to be inverted
@@ -69,7 +71,7 @@ export function getContributors({ getFieldValues }) {
   }
 
   function isEditor(name) {
-    return (/\((toimittanut|toim|eds|).*\)$/).test(name);
+    return /\((toimittanut|toim|eds|).*\)$/.test(name);
   }
 
   function processAuthorName(name) {
@@ -81,17 +83,17 @@ export function getContributors({ getFieldValues }) {
     const { lastName, firstNameInitial } = regexResult?.groups ?? {};
 
     if (!regexResult || !lastName || !firstNameInitial) {
-      return trimmed
+      return trimmed;
     }
 
-    return `${lastName}, ${firstNameInitial}.`
+    return `${lastName}, ${firstNameInitial}.`;
   }
 }
 
 export function translateAuthorRole(role) {
   const translateMap = {
     [AUTHOR_ROLES.AUTHOR]: 'kirjoittaja',
-    [AUTHOR_ROLES.EDITOR]: 'toimittaja'
+    [AUTHOR_ROLES.EDITOR]: 'toimittaja',
   };
 
   const mapIncludesRole = Object.keys(translateMap).includes(role);
@@ -126,7 +128,7 @@ export function getRecordTitle({ getFields }) {
 
   return {
     title: processedTitle,
-    subtitle: processedSubtitle
+    subtitle: processedSubtitle,
   };
 
   // Splits title to title+subtitle if title contains any of patterns that require this type of processing.
@@ -139,14 +141,22 @@ export function getRecordTitle({ getFields }) {
       return { title: titleText.trimEnd(), alternativeSubtitle: undefined };
     }
 
-    const titleResult = regexObj.keepResult === true ? {
-      title: (titleText.slice(0, result.index + regexObj.keepCharactersFromStart) + result).trimEnd(),
-      alternativeSubtitle: titleText.slice(result.index + result[0].length - regexObj.keepCharactersFromEnd).trimEnd().trimStart()
-    }
-      : {
-        title: titleText.slice(0, result.index + regexObj.keepCharactersFromStart).trimEnd(),
-        alternativeSubtitle: titleText.slice(result.index + result[0].length - regexObj.keepCharactersFromEnd).trimEnd().trimStart()
-      };
+    const titleResult =
+      regexObj.keepResult === true
+        ? {
+            title: (titleText.slice(0, result.index + regexObj.keepCharactersFromStart) + result).trimEnd(),
+            alternativeSubtitle: titleText
+              .slice(result.index + result[0].length - regexObj.keepCharactersFromEnd)
+              .trimEnd()
+              .trimStart(),
+          }
+        : {
+            title: titleText.slice(0, result.index + regexObj.keepCharactersFromStart).trimEnd(),
+            alternativeSubtitle: titleText
+              .slice(result.index + result[0].length - regexObj.keepCharactersFromEnd)
+              .trimEnd()
+              .trimStart(),
+          };
 
     return titleResult;
 
@@ -160,7 +170,7 @@ export function getRecordTitle({ getFields }) {
         // split title to mainTitle and subtitle at first ' - ', do not keep the separator
         { keepCharactersFromStart: 1, keepCharactersFromEnd: 1, regex: /[^0-9]\s+[\u2013\u2014-]\s+[^0-9]/u },
         // split title to mainTitle and subtitle at '! ' or '? ', keep question and exclamation marks, they are part of the title
-        { keepCharactersFromStart: 0, keepCharactersFromEnd: 0, keepResult: true, regex: /[!?]+/u }
+        { keepCharactersFromStart: 0, keepCharactersFromEnd: 0, keepResult: true, regex: /[!?]+/u },
       ];
 
       return pluralOfRegex.find(({ regex }) => regex.test(titleText));
@@ -187,33 +197,33 @@ export function getRecordTitle({ getFields }) {
 
 export function translateIso6931Lang(isoLanguage) {
   const translateMap = {
-    'ar': 'Arabia',
-    'da': 'Tanska',
-    'en': 'Englanti',
-    'es': 'Espanja',
-    'et': 'Viro',
-    'fa': 'Persia',
-    'fi': 'Suomi',
-    'fr': 'Ranska',
-    'de': 'Saksa',
-    'hu': 'Unkari',
-    'is': 'Islanti',
-    'it': 'Italia',
-    'ja': 'Japani',
-    'ko': 'Korea',
-    'la': 'Latina',
-    'lv': 'Latvia',
-    'lt': 'Liettua',
-    'nl': 'Hollanti',
-    'no': 'Norja',
-    'pl': 'Puola',
-    'pt': 'Portugali',
-    'ru': 'Venäjä',
-    'se': 'Pohjoissaame',
-    'so': 'Somali',
-    'sv': 'Ruotsi',
-    'uk': 'Ukraina',
-    'zh': 'Kiina',
+    ar: 'Arabia',
+    da: 'Tanska',
+    en: 'Englanti',
+    es: 'Espanja',
+    et: 'Viro',
+    fa: 'Persia',
+    fi: 'Suomi',
+    fr: 'Ranska',
+    de: 'Saksa',
+    hu: 'Unkari',
+    is: 'Islanti',
+    it: 'Italia',
+    ja: 'Japani',
+    ko: 'Korea',
+    la: 'Latina',
+    lv: 'Latvia',
+    lt: 'Liettua',
+    nl: 'Hollanti',
+    no: 'Norja',
+    pl: 'Puola',
+    pt: 'Portugali',
+    ru: 'Venäjä',
+    se: 'Pohjoissaame',
+    so: 'Somali',
+    sv: 'Ruotsi',
+    uk: 'Ukraina',
+    zh: 'Kiina',
   };
 
   const hasTranslation = Object.keys(translateMap).includes(isoLanguage);

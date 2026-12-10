@@ -1,10 +1,10 @@
 [
   {
-    "tag": "040", "ind1": "", "ind2": "",
+    "tag": "040",
     "subfields": [
-      {"code": "b", "value": "fin"},
-      {"code": "e", "value": "rda"},
-      {"code": "d", "value": "FI-NL"}
+      { "code": "b", "value": "fin" },
+      { "code": "e", "value": "rda" },
+      { "code": "d", "value": "FI-NL" }
     ]
   }
 ]

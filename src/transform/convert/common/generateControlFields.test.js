@@ -1,11 +1,11 @@
 import assert from 'node:assert';
+
+import generateTests from '@natlibfi/fixugen';
+import { READERS } from '@natlibfi/fixura';
 import moment from 'moment';
 
-import {READERS} from '@natlibfi/fixura';
-import generateTests from '@natlibfi/fixugen';
-
+import { createValueInterface } from '../util/index.js';
 import * as fieldGenerator from './generateControlFields.js';
-import {createValueInterface} from '../util/index.js';
 
 // Run tests
 generateLDR();
@@ -17,16 +17,28 @@ generate008();
 function generateLDR() {
   generateTests({
     callback,
-    path: [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generateControlFields', 'generateLDR'],
+    path: [
+      import.meta.dirname,
+      '..',
+      '..',
+      '..',
+      '..',
+      'test-fixtures',
+      'transform',
+      'convert',
+      'common',
+      'generateControlFields',
+      'generateLDR',
+    ],
     recurse: false,
     useMetadataFile: true,
     fixura: {
       reader: READERS.JSON,
-      failWhenNotFound: true
-    }
+      failWhenNotFound: true,
+    },
   });
 
-  function callback({getFixture}) {
+  function callback({ getFixture }) {
     const output = getFixture('output.json');
 
     const result = fieldGenerator.generateLDR();
@@ -37,16 +49,28 @@ function generateLDR() {
 function generate007() {
   generateTests({
     callback,
-    path: [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generateControlFields', 'generate007'],
+    path: [
+      import.meta.dirname,
+      '..',
+      '..',
+      '..',
+      '..',
+      'test-fixtures',
+      'transform',
+      'convert',
+      'common',
+      'generateControlFields',
+      'generate007',
+    ],
     recurse: false,
     useMetadataFile: true,
     fixura: {
       reader: READERS.JSON,
-      failWhenNotFound: true
-    }
+      failWhenNotFound: true,
+    },
   });
 
-  function callback({getFixture}) {
+  function callback({ getFixture }) {
     const output = getFixture('output.json');
 
     const result = fieldGenerator.generate007();
@@ -57,16 +81,28 @@ function generate007() {
 function generate008() {
   generateTests({
     callback,
-    path: [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generateControlFields', 'generate008'],
+    path: [
+      import.meta.dirname,
+      '..',
+      '..',
+      '..',
+      '..',
+      'test-fixtures',
+      'transform',
+      'convert',
+      'common',
+      'generateControlFields',
+      'generate008',
+    ],
     recurse: false,
     useMetadataFile: true,
     fixura: {
       reader: READERS.JSON,
-      failWhenNotFound: true
-    }
+      failWhenNotFound: true,
+    },
   });
 
-  function callback({getFixture, language = null}) {
+  function callback({ getFixture, language = null }) {
     const input = getFixture('input.json');
     const output = getFixture('output.json');
 

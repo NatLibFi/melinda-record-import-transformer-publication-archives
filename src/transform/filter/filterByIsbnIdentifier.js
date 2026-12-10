@@ -7,32 +7,38 @@ import ConversionError from '../convert/conversionError.js';
  * @param {boolean} [param0.reverse=false] Reverse operation of filter (Pass only recods whitout ISBN)
  * @returns Object containing filter and its name
  */
-export function filterByIsbnIdentifier({active = true, reverse = false}) {
+export function filterByIsbnIdentifier({ active = true, reverse = false }) {
   if (active) {
     return {
       filter,
-      name: 'filterByIsbnIdentifier'
+      name: 'filterByIsbnIdentifier',
     };
   }
   return false;
 
-  function filter({getFieldValues}, debugInfo = {}) {
+  function filter({ getFieldValues }, debugInfo = {}) {
     const isbnIdentifier = getFieldValues('dc.identifier.isbn') || [];
-    const nonFinnishIsbn = isbnIdentifier.filter(isbn => {
-      const validFinnishIsbnStart = /^(978)?-?(951|952)-?/ui;
+    const nonFinnishIsbn = isbnIdentifier.filter((isbn) => {
+      const validFinnishIsbnStart = /^(978)?-?(951|952)-?/iu;
       return typeof isbn === 'string' && isbn.length >= 10 && !isbn.match(validFinnishIsbnStart);
     });
 
     const hasOnlyFinnishIsbn = isbnIdentifier.length !== 0 && nonFinnishIsbn.length === 0;
 
-    const {identifiers, title} = debugInfo;
+    const { identifiers, title } = debugInfo;
 
     if (reverse && hasOnlyFinnishIsbn) {
-      throw new ConversionError({identifiers, title}, 'Filter: Could find ISBN identifier which not allowed by the applied filter');
+      throw new ConversionError(
+        { identifiers, title },
+        'Filter: Could find ISBN identifier which not allowed by the applied filter',
+      );
     }
 
     if (!reverse && !hasOnlyFinnishIsbn) {
-      throw new ConversionError({identifiers, title}, 'Filter: Cannot find ISBN identifier which is a required field by the applied filter');
+      throw new ConversionError(
+        { identifiers, title },
+        'Filter: Cannot find ISBN identifier which is a required field by the applied filter',
+      );
     }
   }
 }

@@ -1,10 +1,10 @@
 import assert from 'node:assert';
 
-import {READERS} from '@natlibfi/fixura';
 import generateTests from '@natlibfi/fixugen';
+import { READERS } from '@natlibfi/fixura';
 
+import { createValueInterface } from '../util/index.js';
 import * as fieldGenerator from './generateSystemFields.js';
-import {createValueInterface} from '../util/index.js';
 
 // Run tests
 generateSID();
@@ -15,16 +15,28 @@ generateLOW();
 function generateSID() {
   generateTests({
     callback,
-    path: [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generateSystemFields', 'generateSID'],
+    path: [
+      import.meta.dirname,
+      '..',
+      '..',
+      '..',
+      '..',
+      'test-fixtures',
+      'transform',
+      'convert',
+      'common',
+      'generateSystemFields',
+      'generateSID',
+    ],
     recurse: false,
     useMetadataFile: true,
     fixura: {
       reader: READERS.JSON,
-      failWhenNotFound: true
-    }
+      failWhenNotFound: true,
+    },
   });
 
-  function callback({getFixture, source, returnDebugString = false}) {
+  function callback({ getFixture, source, returnDebugString = false }) {
     const input = getFixture('input.json');
     const output = getFixture('output.json');
 
@@ -38,16 +50,28 @@ function generateSID() {
 function generateLOW() {
   generateTests({
     callback,
-    path: [import.meta.dirname, '..', '..', '..', '..', 'test-fixtures', 'transform', 'convert', 'common', 'generateSystemFields', 'generateLOW'],
+    path: [
+      import.meta.dirname,
+      '..',
+      '..',
+      '..',
+      '..',
+      'test-fixtures',
+      'transform',
+      'convert',
+      'common',
+      'generateSystemFields',
+      'generateLOW',
+    ],
     recurse: false,
     useMetadataFile: true,
     fixura: {
       reader: READERS.JSON,
-      failWhenNotFound: true
-    }
+      failWhenNotFound: true,
+    },
   });
 
-  function callback({getFixture}) {
+  function callback({ getFixture }) {
     const output = getFixture('output.json');
 
     const result = fieldGenerator.generateLOW();
